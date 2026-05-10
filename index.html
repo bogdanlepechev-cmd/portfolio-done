@@ -9,6 +9,41 @@
     <link rel="stylesheet" href="./style/style.css" >
 </head>
 <body>
+    <header class="site-header">
+        <div class="container">
+            <a href="#" class="header-logo">
+                <img src="./assets/logo.svg" alt="logo">
+            </a>
+
+            <nav class="header-nav" id="main-nav">
+                <ul>
+                    <li>
+                        <a href="#about">About me</a>
+                    </li>
+                    <li>
+                        <a href="#skills">Skills</a>
+                    </li>
+                    <li>
+                        <a href="#projects">Projects</a>
+                    </li>
+                    <li>
+                        <a href="#contact">Contact Me</a>
+                    </li>
+                </ul>
+                <div class="header-actions">
+                <a href="#" class="resume-btn">
+                    Resume
+                    <i class="fa-solid fa-download"></i>
+                </a>
+                </div>
+            </nav>
+            <button class="burger-btn" id="burger-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
     <section>
         <div class="container hero">
             <div class="hero-image">
@@ -63,7 +98,7 @@
                     <i class="fa-brands fa-github"></i>
                     <p>Github</p>
                 </div>
-                <div class="skill-card">
+                <div class="skill-card-bg">
                     <i class="grap"></i>
                     <p>GraphQL</p>
                 </div>
@@ -71,7 +106,7 @@
                     <i class="fa-brands fa-html5"></i>
                     <p>HTMLS</p>
                 </div>
-                <div class="skill-card">
+                <div class="skill-card-bg">
                     <i class="next"></i>
                     <p>Next.js</p>
                 </div>
@@ -83,7 +118,7 @@
                     <i class="fa-brands fa-react"></i>
                     <p>React</p>
                 </div>
-                <div class="skill-card">
+                <div class="skill-card-bg">
                     <i class="redux"></i>
                     <p>Redux</p>
                 </div>
@@ -99,7 +134,7 @@
         </div>
     </section>
     <section>
-        <div class="container white">
+        <div class="container section-dark">
             <h2 class="header">My <span>Experience</span></h2>
             <div class="experience-container">
                 <div class="experience-card">
@@ -154,7 +189,7 @@
         </div>
     </section>
     <section>
-        <div class="container white">
+        <div class="container section-dark">
             <h2 class="header">My <span>Projects</span></h2>
             <div class="projects-content">
                 <div class="project">
@@ -236,5 +271,29 @@
             </div>
         </div>
     </section>
+    <footer class="site-footer">
+        <div class="container">
+            <a href="#" class="footer-logo">
+                <img src="./assets/logo-white.svg" alt="logo" />
+            </a>
+            <p class="footer-copy">2026 John Doe. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        const burgerBtn = document.getElementById('burger-btn');
+        const mainNav = document.getElementById('main-nav');
+
+        burgerBtn.addEventListener('click', function() {
+            burgerBtn.classList.toggle('is-open');
+            mainNav.classList.toggle('is-open');
+        })
+
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                burgerBtn.classList.remove('is-open');
+                mainNav.classList.remove('is-open')
+            })
+        })
+    </script>
 </body>
 </html>
